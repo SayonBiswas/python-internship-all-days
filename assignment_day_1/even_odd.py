@@ -13,3 +13,8 @@ sample output:
 7 is an odd number.
 6 is an even number.
 """
+a = int(input("Enter a number: "))
+if a % 2 == 0:
+    print(f"{a} is an even number")
+else:
+    print(f"{a} is an odd number")

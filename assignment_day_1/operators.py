@@ -13,3 +13,17 @@ sample output:
 The result is: 16
 
 """
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+operators = input("Enter operator (+, -, *, /): ")
+if operators == '+':
+    res = a + b
+elif operators == '-':
+    res = a - b
+elif operators == '*':
+    res = a * b
+elif operators == '/':
+    res = a / b
+else:
+    print("Wrong choice")
+print(f"The result of {a} {operators} {b} is {res}")
