@@ -14,3 +14,8 @@ sample output:
 Palindrome
 
 """
+st = input("Enter a string: ")
+if(st[::1] == st[::-1]):
+    print("Palindrome")
+else:
+    print("Not Palindrome")
