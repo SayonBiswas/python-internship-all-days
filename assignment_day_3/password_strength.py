@@ -20,3 +20,27 @@ sample output:
 Valid Password
 Invalid Password
 """
+password = input("Enter a password: ")
+
+has_length = False
+has_upper = False
+has_digit = False
+has_special = False
+
+special = "@#$%&*!^"
+
+if len(password) >= 8:
+    has_length = True
+for ch in password:
+    if ch.isupper():
+        has_upper = True
+    elif ch.isdigit():
+        has_digit = True
+    elif ch in special:
+        has_special = True
+
+if (has_length and has_upper and has_digit and has_special) == True:
+    print("Valid password")
+
+else:
+    print("Invalid password")

@@ -17,3 +17,24 @@ jumped
 programming
 
 """
+sentence = input("Enter a sentence: ")
+
+length = 0
+max_length = 0
+word = ""
+longest_word = ""
+
+sentence += " "
+
+for char in sentence:
+    if char != " ":
+        word += char
+        length += 1
+    else:
+        if length > max_length:
+            longest_word = word
+            max_length = length
+        length = 0
+        word = ""
+
+print(longest_word)
