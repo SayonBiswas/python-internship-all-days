@@ -17,3 +17,20 @@ sample input:
 sample output:
 30
 """
+li = []
+
+n = int(input("Enter the number of elements: "))
+
+for i in range(n):
+    num = int(input("Enter the element: "))
+    li.append(num)
+
+print(li)
+print("\n")
+
+max_num = 0
+for i in li:
+    if i > max_num:
+        max_num = i
+
+print(f"Maximum number is {max_num}")
