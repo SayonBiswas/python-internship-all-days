@@ -20,3 +20,24 @@ sample output:
 15  # (1 + 5) + (2 + 4) + 3 = 6 + 6 + 3 = 15
 
 """
+li = []
+n = int(input("Enter the number of elements: "))
+
+for i in range(n):
+    num = int(input("Enter the number: "))
+    li.append(num)
+
+print(li)
+
+i=0
+summ = 0
+
+while i <= (n//2):
+    if i == n//2:
+        if n % 2 != 0:
+            summ += li[i]
+    elif i < n // 2:
+        summ += li[i] + li[n - 1 - i]
+    i += 1
+
+print(f"Sum is {summ}")

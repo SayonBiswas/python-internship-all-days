@@ -18,3 +18,21 @@ sample output:
 90
 
 """
+li = []
+n = int(input("Enter the number of elements: "))
+
+for i in range(n):
+    num = int(input("Enter the number: "))
+    li.append(num)
+
+print(li)
+
+max_prod = li[0] * li[1]
+
+for i in range(n):
+    for j in range(i + 1, n):
+        prod= li[i] * li[j]
+        if prod > max_prod:
+            max_prod = prod
+
+print(f"Maximum value: {max_prod}")
