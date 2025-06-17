@@ -14,3 +14,13 @@ Sample Output:
 {'red': ['apple', 'cherry'], 'yellow': ['banana'], 'purple': ['grape']}
 
 """
+fruits = [("red", "apple"), ("yellow", "banana"), ("red", "cherry"), ("purple", "grape")]
+result = {}
+
+for color, fruit in fruits:
+    if color not in result:
+        result[color] = []
+    result[color].append(fruit)
+
+
+print(result)
