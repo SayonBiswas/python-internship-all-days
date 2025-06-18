@@ -15,3 +15,16 @@ sample output:
 ['umbrella', 'igloo', 'octopus']
 ['Anna', 'Eve', 'outside', 'in', 'India']
 """
+def list_of_vowel(sentence):
+    vowel = "AEIOUaeiou"
+    result = []
+    words = sentence.split()
+    
+    for word in words:
+        if word[0] in vowel and word[-1] in vowel:
+            result.append(word)
+    
+    return result
+
+sentence = input("Enter a sentence: ")
+print(f"Number of vowels present in the sentence is {list_of_vowel(sentence)}")

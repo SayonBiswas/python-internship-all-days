@@ -14,3 +14,15 @@ Sample Output:
 {'red': ['apple', 'cherry'], 'yellow': ['banana'], 'purple': ['grape']}
 
 """
+def group_items(li):
+    result = {}
+    
+    for color, fruit in li:
+        if color not in result:
+            result[color] = []
+        result[color].append(fruit)
+    
+    return result
+
+fruits = [("red", "apple"), ("yellow", "banana"), ("red", "cherry"), ("purple", "grape")]
+print(group_items(fruits))
