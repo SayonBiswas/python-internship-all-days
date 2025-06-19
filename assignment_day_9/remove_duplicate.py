@@ -11,3 +11,18 @@ sample input:
 sample output:
 [1, 2, 3, 4, 5]
 """
+def unique_list(li):
+    result = []
+    for num in li:
+        if num not in result:
+            result.append(num)
+    
+    return result
+
+value = input("Enter comma separated values: ")
+
+li = [int(i) for i in value.split(",")]
+
+print(li)
+
+print(f"List of unique elements is {unique_list(li)}")

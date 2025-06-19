@@ -16,3 +16,17 @@ sample output:
     'e': 1
 }
 """
+def count_letters(string):
+    result = {}
+    
+    for letter in string:
+        if letter in result:
+            result[letter] += 1
+        else:
+            result[letter] = 1
+    
+    return result
+
+text = input("Enter the text: ")
+print(f"The occurence of each letter is as follows:")
+print(count_letters(text))
