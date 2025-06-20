@@ -16,3 +16,13 @@ prices = [1.2, 6.5, 1.0, 4.8, 5.0]
 sample output:
 Total = 157.1
 """
+
+product_quantities = [float(i) for i in input("Enter the quantities with comma: ").split(",")]
+print(product_quantities)
+
+prices = [float(j) for j in input("Enter the prices with comma: ").split(",")]
+print(prices)
+
+result = sum([product_quantities[k] * prices[k] for k in range(len(product_quantities))])
+print(f"Total cost of all the products is {result}")
+
