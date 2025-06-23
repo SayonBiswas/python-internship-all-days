@@ -16,3 +16,17 @@ sample output:
 output: 12
 
 """
+
+def gcd_of_two_numbers(no1, no2):
+    result = 1
+    
+    for i in range(1, min(no1, no2) + 1):
+        if no1 % i == 0 and no2 % i == 0:
+            result = i
+    
+    return result
+
+num1 = int(input("Enter a positive integer: "))
+num2 = int(input("Enter another positive number: "))
+
+print(gcd_of_two_numbers(num1, num2))
