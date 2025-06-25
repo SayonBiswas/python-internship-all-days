@@ -14,3 +14,12 @@ sample output:
 [25, 90]
 
 """
+
+def valid_ages(li):
+    return list(filter(lambda age: 0 <= age <= 120, li))
+
+ele = input("Enter comma separated ages: ")
+li = [int(i) for i in ele.split(",")]
+print(li)
+
+print(f"Valid list of age between 0 - 120 is {valid_ages(li)}")

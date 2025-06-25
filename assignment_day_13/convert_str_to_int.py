@@ -15,3 +15,19 @@ sample output:
 [10, 'error', 25, 'error']
 
 """
+
+def list_to_int(li):
+    def helper(s):
+        try:
+            return int(s)
+        
+        except ValueError:
+            return 'error'
+    
+    return list(map(helper, li))
+
+ele = input("Enter comma separated values: ")
+li = [i.strip() for i in ele.split(",")]
+print(li)
+
+print(list_to_int(li))

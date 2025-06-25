@@ -16,3 +16,23 @@ sample output:
 [1, 2, 'key error']
 
 """
+
+def values_from_dict(keys, dictionary):
+    result = []
+    
+    for key in keys:
+        try:
+            result.append(dictionary[key])
+        
+        except KeyError:
+            result.append('key error')
+    
+    return result
+
+keys = ['a', 'b', 'x']
+dictionary = {'a': 1, 'b': 2}
+
+print(keys)
+print(dictionary)
+
+print(values_from_dict(keys, dictionary))
