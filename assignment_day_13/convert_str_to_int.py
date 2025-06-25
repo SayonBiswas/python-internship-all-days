@@ -16,15 +16,14 @@ sample output:
 
 """
 
+def safe_int_convert(s):
+    try:
+        return int(s)
+    except ValueError:
+        return 'error'
+
 def list_to_int(li):
-    def helper(s):
-        try:
-            return int(s)
-        
-        except ValueError:
-            return 'error'
-    
-    return list(map(helper, li))
+    return list(map(safe_int_convert, li))
 
 ele = input("Enter comma separated values: ")
 li = [i.strip() for i in ele.split(",")]
