@@ -18,7 +18,7 @@ async def calculate(request: Request):
 
     # Initialize result variable to store the outcome of the operation
     result = None
-
+    
     """
     TODO: Implement the calculation logic
     - If the operation is "add", add num1 and num2
@@ -27,11 +27,36 @@ async def calculate(request: Request):
     - If "divide", divide num1 by num2 (handle division by zero)
     """
 
+    try:
+        no1 = float(num1)
+        no2 = float(num2)
+    except(TypeError, ValueError):
+        return {"error" : "Invalid Input"}
+    
+    if operation == "add":
+        result = no1 + no2
+    elif operation == "subtract":
+        result = no1 - no2
+    elif operation == "multiply":
+        result = no1 * no2
+    elif operation == "divide":
+        if no2 == 0:
+            return {"error" : "Division not possible by 0"}
+        else:
+            result = no1 / no2
+    else:
+        return {"error" : "Invalid operation, give add, subtract, multiply, divide"}
+
+    
     # TODO: Save the calculation to a text file
     # Each line should be in the format: num1,num2,operation,result
     # For example: 10,5,add,15
 
-    return result  # Return the result of the calculation
+    with open("history.txt", "a") as file:
+        file.write(f"{no1}, {no2}, {operation}, {result}\n")
+    
+    return {"result": result} # Return the result of the calculation
+
 
 
 @app.get("/history/")
@@ -48,5 +73,12 @@ def get_history():
         {"num1": 20.0, "num2": 4.0, "operation": "divide", "result": 5.0}
     ]
     """
+
+    try:
+        with open("history.txt", "r") as file:
+            for line in file:
+                calculation_history.append(line.strip())
+    except FileNotFoundError:
+        return {"Please give input"}
 
     return calculation_history  # List of all past calculations
